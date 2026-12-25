@@ -396,7 +396,7 @@ export default function App() {
     <Canvas flat dpr={[1, 1.75]} camera={{ position: [0, 2.9, 7.7], fov: 40, far: 400 }}>
       <Rig pose={pose} scenery={scenery} /><World /><Couple pose={pose} /><Keepsakes onOpen={setOpen} />
     </Canvas>
-    <header className="topbar"><div className="brand-mark">♡</div><div><p className="eyebrow">A LITTLE PLACE FOR TWO</p><h1>Our Little World</h1></div></header>
+    <header className="topbar"><div className="brand-mark">♡</div><div><p className="eyebrow">A PLACE FOR US</p><h1>Our Little World</h1></div></header>
     <nav className="pose-selector" aria-label="Controls">
       {[['together', 'Together'], ['hug', 'Hug']].map(([value, label]) => <button key={value} type="button" aria-pressed={pose === value} onClick={() => setPose(value)}>{label}</button>)}
       <span className="nav-divider" aria-hidden="true" />
