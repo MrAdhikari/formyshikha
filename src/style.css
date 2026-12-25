@@ -31,6 +31,24 @@ header, .scene-caption, .bottom-note, .pose-selector { z-index: 1; }
 .pose-selector button:active { transform: scale(.97); }
 .pose-selector button[aria-pressed="true"] { border-color: #fff5; background: #fff3; }
 .pose-selector button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nav-divider { width: 1px; align-self: center; height: 16px; margin: 0 2px; background: #fff4; }
+.pose-selector .music-btn { display: inline-flex; align-items: center; gap: 7px; }
+.pose-selector .music-btn[aria-pressed="true"] { border-color: #ffe3c477; background: #fff3; box-shadow: 0 0 18px #ffd7b033; }
+.music-bars { display: inline-flex; align-items: flex-end; justify-content: center; gap: 2px; width: 11px; height: 11px; }
+.music-bars i { display: block; width: 2px; border-radius: 2px; background: currentColor; opacity: .8; transform-origin: bottom; }
+.music-bars i:nth-child(1) { height: 5px; }
+.music-bars i:nth-child(2) { height: 9px; }
+.music-bars i:nth-child(3) { height: 6px; }
+.music-btn[aria-pressed="true"] .music-bars i { opacity: 1; animation: softWave 1.4s ease-in-out infinite; }
+.music-btn[aria-pressed="true"] .music-bars i:nth-child(2) { animation-delay: .22s; }
+.music-btn[aria-pressed="true"] .music-bars i:nth-child(3) { animation-delay: .44s; }
+@keyframes softWave {
+  0%, 100% { transform: scaleY(.42); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-btn[aria-pressed="true"] .music-bars i { animation: none; }
+}
 @media (max-width: 600px) {
   .experience { min-height: 480px; }
   .topbar { top: 20px; left: 20px; }
@@ -38,6 +56,8 @@ header, .scene-caption, .bottom-note, .pose-selector { z-index: 1; }
   .scene-caption { bottom: 82px; }
   .pose-selector { top: 82px; left: 50%; right: auto; transform: translateX(-50%); gap: 2px; }
   .pose-selector button { min-height: 30px; padding: 0 10px; font-size: 9px; }
+  .music-label { display: none; }
+  .pose-selector .music-btn { padding: 0 11px; }
   .bottom-note { right: 18px; bottom: 18px; }
   .caption-subtitle { font-size: 10px; letter-spacing: .04em; }
 }

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -7,6 +7,7 @@ import Couple from './scene/Couple';
 import { SnowPeaks, River, Rocks, Birds } from './scene/Scenery';
 import Keepsakes from './scene/Keepsakes';
 import Memories from './memories/Memories';
+import { music, tracks } from './music/player';
 
 /* ---------- breeze ---------- */
 const wind = { value: 0 };
@@ -221,14 +222,37 @@ function World() {
 export default function App() {
   const [pose, setPose] = useState('together');
   const [open, setOpen] = useState(null);
+  const [trackIndex, setTrackIndex] = useState(-1);
+
+  useEffect(() => () => { music.stop(); }, []);
+
+  const currentTrack = trackIndex >= 0 ? tracks[trackIndex] : null;
+  const nextTrack = trackIndex < tracks.length - 1 ? tracks[trackIndex + 1] : null;
+  const musicHint = !currentTrack
+    ? (nextTrack ? `Play "${nextTrack.name}"` : 'Play music')
+    : nextTrack
+      ? `Playing "${currentTrack.name}" — click for "${nextTrack.name}"`
+      : `Playing "${currentTrack.name}" — click to turn off`;
+
+  const cycleMusic = () => {
+    music.cycle().then(setTrackIndex);
+  };
+
   return <main className="experience">
     <Canvas flat dpr={[1, 1.75]} camera={{ position: [0, 2.9, 7.7], fov: 40, far: 400 }}>
       <Rig pose={pose} /><World /><Couple pose={pose} /><Keepsakes onOpen={setOpen} />
     </Canvas>
     <header className="topbar"><div className="brand-mark">♡</div><div><p className="eyebrow">A LITTLE PLACE FOR TWO</p><h1>Our Little World</h1></div></header>
-    <nav className="pose-selector" aria-label="Choose a couple pose">
+    <nav className="pose-selector" aria-label="Controls">
       {[['together', 'Together'], ['hug', 'Hug']].map(([value, label]) => <button key={value} type="button" aria-pressed={pose === value} onClick={() => setPose(value)}>{label}</button>)}
       {[['diary', 'Diary'], ['album', 'Memories']].map(([value, label]) => <button key={value} type="button" onClick={() => setOpen(value)}>{label}</button>)}
+      {tracks.length > 0 && <>
+        <span className="nav-divider" aria-hidden="true" />
+        <button type="button" className="music-btn" aria-pressed={Boolean(currentTrack)} aria-label={musicHint} title={musicHint} onClick={cycleMusic}>
+          <span className="music-bars" aria-hidden="true"><i /><i /><i /></span>
+          <span className="music-label">{currentTrack ? currentTrack.name : 'Music'}</span>
+        </button>
+      </>}
     </nav>
     {open && <Memories type={open} onClose={() => setOpen(null)} />}
     <div className="scene-caption"><span className="tiny-line" /><p>Somewhere in the mountains</p><span className="caption-subtitle">Just you, me, and a little quiet.</span></div>
